@@ -15,7 +15,7 @@ Please ensure you have all of these installed on your local machine prior to mov
 4. Fill out all empty parameters inside the **.env** file.
 5. Run `docker compose up -d`.
 6. Run `php artisan migrate`.
-7. Run `npm run dev'.
+7. Run `npm run dev`.
 
 >⚠️ Note that WSL2 performance is atrocious due to a constant rewrite from the Windows filesystem to a Linux one, and vice versa. It may take on average 10 seconds for a simple request to pass through. Please be patient. Alternatively, see the WSL chapter below.
 
@@ -27,7 +27,7 @@ Please ensure you have all of these installed on your local machine prior to mov
 5. Inside of the Laravel container terminal, run `chown -R sail:sail storage bootstrap`.
 6. Run `php artisan key:generate`.
 7. Run `php artisan migrate`.
-8. Run `npm run dev'.
+8. Run `npm run dev`.
 
 >⚠️ For some reason, storing your files _within_ WSL or on a Linux filesystem gives these particular folders a permission (chmod) level of 755, whereas on Windows it is 777 by default. This is presumably due to Windows having built-in protection beyond the filesystem whereas Linux doesn't always have that. Since it is bad practice to `chmod 777`, this is the next best option.
 
