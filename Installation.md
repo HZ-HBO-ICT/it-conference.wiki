@@ -22,10 +22,10 @@ Please ensure you have all of these installed on your local machine prior to mov
 # Linux
 1. Run both `npm install` and `composer install` for the dependencies.
 2. Copy **.env.example** into **.env**.
-3. Fill out all empty parameters inside the **.env** file except for `APP_KEY`.
-4. Run `docker compose up -d`.
-5. Inside of the Laravel container terminal, run `chown -R sail:sail storage bootstrap`.
-6. Run `php artisan key:generate`.
+3. Run `php artisan key:generate`.
+4. Fill out all empty parameters inside the **.env** file.
+5. Run `docker compose up -d`.
+6. Inside of the Laravel container terminal, run `chown -R sail:sail storage bootstrap`.
 7. Run `php artisan migrate`.
 8. Run `npm run dev`.
 
