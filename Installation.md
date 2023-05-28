@@ -55,4 +55,4 @@ If you agree to and acknowledge the aforementioned points, you may proceed.
 10. Run `chown -R sail:sail storage bootstrap`.
 11. Run `npm run dev`.
 
->⚠️The terminal at step 7 will be your de-facto terminal to perform any Laravel commands, and this is how you will interact with the application from here on out as your local terminal lacks all dependencies.
+>⚠️The terminal at step 7 will be your de-facto terminal to perform any Laravel commands, and this is how you will interact with the application from here on out as your local terminal lacks all dependencies. You can install them using the APT package manager however, but this is personal preference.
