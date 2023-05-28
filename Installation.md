@@ -29,9 +29,9 @@ Please ensure you have all of these installed on your local machine prior to mov
 7. Run `php artisan migrate`
 8. Run `npm run dev`
 
->⚠️ For some reason, storing your files _within_ WSL or on a Linux filesystem gives these particular folders a permission (chmod) level of 755, whereas on Windows it is 777 by default. This is presumably due to Windows having built-in protection beyond the filesystem whereas Linux doesn't always have that. Sail is supposed to set file ownership to itself, but this doesn't always happen automatically. This is why step 6 exists.
+>⚠️ For some reason, storing your files _within_ WSL or on a Linux filesystem gives these particular folders a permission (chmod) level of 755, whereas on Windows it is 777 by default. Sail is supposed to set file ownership to itself, but this doesn't always happen automatically. This is why step 6 exists. This will not affect your ability to use the files in any way, nor pose a security risk.
 
-# WSL
+# WSL (Windows)
 You may store your files within the WSL filesystem itself and avoid the tedious rewrite from Windows to Linux. This can massively speed up load times without requiring a full Linux OS on your machine. Before considering this though, please acknowledge the following:
 >❗The WSL filesystem is considered a 'network' within Windows. It can not be accessed if WSL is not running on your machine.
 
