@@ -25,7 +25,7 @@ Please ensure you have all of these installed on your local machine prior to mov
 3. Run `php artisan key:generate`.
 4. Fill out all empty parameters inside the **.env** file.
 5. Run `docker compose up -d`.
-6. Inside of the Laravel container terminal, run `chown -R sail:sail .`.
+6. Inside of the Laravel container terminal, run `chown -R sail:sail .`
 7. Run `php artisan migrate`.
 8. Run `npm run dev`.
 
