@@ -25,11 +25,11 @@ Please ensure you have all of these installed on your local machine prior to mov
 3. Run `php artisan key:generate`.
 4. Fill out all empty parameters inside the **.env** file.
 5. Run `docker compose up -d`.
-6. Inside of the Laravel container terminal, run `chown -R sail:sail storage bootstrap`.
+6. Inside of the Laravel container terminal, run `chown -R sail:sail .`.
 7. Run `php artisan migrate`.
 8. Run `npm run dev`.
 
->⚠️ For some reason, storing your files _within_ WSL or on a Linux filesystem gives these particular folders a permission (chmod) level of 755, whereas on Windows it is 777 by default. This is presumably due to Windows having built-in protection beyond the filesystem whereas Linux doesn't always have that. Since it is bad practice to `chmod 777`, this is the next best option.
+>⚠️ For some reason, storing your files _within_ WSL or on a Linux filesystem gives these particular folders a permission (chmod) level of 755, whereas on Windows it is 777 by default. This is presumably due to Windows having built-in protection beyond the filesystem whereas Linux doesn't always have that. Sail is supposed to set file ownership to itself, but this doesn't always happen automatically. This is why step 6 exists.
 
 # WSL
 You may store your files within the WSL filesystem itself and avoid the tedious rewrite from Windows to Linux. This can massively speed up load times without requiring a full Linux OS on your machine. Before considering this though, please acknowledge the following:
