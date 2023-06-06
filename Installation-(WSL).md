@@ -4,7 +4,7 @@ For clarity's sake, these instructions will be based on Ubuntu/Debian type distr
 1. Install Ubuntu from the MS Store. Both base versions and specific LTS versions may be used. Follow the installer and create a user.
 2. Go to Docker Desktop > Settings > Resources > Check `Enable integration with my default WSL distro` and check Ubuntu.
 3. Run `sudo apt update && sudo apt upgrade` to get your kernel and packages up to the latest version.
-4. Run `sudo apt install nodejs npm php composer php-xml php-mbstring`; this installs all the dependencies that you need for the project.
+4. Run `sudo apt install nodejs npm php composer php-xml php-mbstring php-curl`; this installs all the dependencies that you need for the project.
 
 ## Adjusting Node version.
 Some distributions come with a preinstalled version of Node, and they are likely not the latest version even if you've installed the packages freshly. To fix this, we will use the NodeJS `n` module:
