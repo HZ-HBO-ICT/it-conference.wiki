@@ -21,9 +21,19 @@ This will update your Node version to the most recent stable version. Alternativ
 
 # Filesystem navigation.
 ## Entering the folders.
-In the Windows file explorer, in the address bar, you can type `\\wsl$` to enter the filesystem. You will see `docker-desktop` and `docker-desktop-data`, along with your other WSL distributions. Ignoring the Docker folders, you can freely mess around with any files in here.
-
 > ⚠️ The WSL filesystem and subfolders are inaccessible when WSL is not running.
+
+In the Windows file explorer, in the address bar, you can type `\\wsl$` to enter the filesystem. You will see `docker-desktop` and `docker-desktop-data`, along with your other WSL distributions. Ignoring the Docker folders, you can freely mess around with any files in here.
 
 ## Deleting an installed distribution.
 Open a Windows terminal and type `wsl --unregister <distribution>`. These names are identical to the ones found in `\\wsl$`. 
+
+## Adding a bash alias.
+In the home/user directory, there is a `.bashrc` file. You can add an alias here to avoid having to retype `./vendor/bin/sail` each time, and shorten it to `sail` instead. 
+
+> ⚠️ The nano text editor is difficult to use. If you get stuck, ask a teacher or a fellow teammate.
+1. Navigate to your `/home/user` directory.
+2. Run `nano .bashrc`.
+3. Copy `alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'` and paste it in the file.
+4. Save the file.
+5. Restart all active shells.
