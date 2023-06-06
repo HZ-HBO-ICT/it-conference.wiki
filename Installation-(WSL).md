@@ -18,3 +18,12 @@ This will update your Node version to the most recent stable version. Alternativ
 1. Clone the project within the `/home/<user>/` directory. This is _typically_ the default starting point for your terminal.
 2. `cd` into the project.
 3. Refer to the [readme](https://github.com/HZ-HBO-ICT/it-conference/tree/devEnv#readme).
+
+# Filesystem navigation.
+## Entering the folders.
+In the Windows file explorer, in the address bar, you can type `\\wsl$` to enter the filesystem. You will see `docker-desktop` and `docker-desktop-data`, along with your other WSL distributions. Ignoring the Docker folders, you can freely mess around with any files in here.
+
+> ⚠️ The WSL filesystem and subfolders are inaccessible when WSL is not running.
+
+## Deleting an installed distribution.
+Open a Windows terminal and type `wsl --unregister <distribution>`. These names are identical to the ones found in `\\wsl$`. 
