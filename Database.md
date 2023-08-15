@@ -1,6 +1,10 @@
 # Entity-Relationship Diagram
 
 ## Current version
+### Development
+![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/6e8244aa-f6b8-4dba-b875-ed9d0357d866)
+
+### Main
 The diagram bellow is representation of the database as of the moment of writing this (12.08.23)
 ![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/ebcc7f14-fc44-46ec-9643-3585a0b3403a)
 
