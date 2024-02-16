@@ -57,3 +57,83 @@ In order to fix this run `chmod -R 777 storage bootstrap/cache`. This issue migh
 - __Setting an alias__
 
 Instead of using every time `./vendor/bin/sail` this can be shorten by using an alias - `alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'`. This way the commands will shorten (e.g. `sail up -d`)
+
+# System Architecture
+The diagram below is a very brief and simplified overview of the system and the points of biggest interest in the software itself.
+
+![Picture1](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/ad6945a0-db05-4049-8bf6-d28292227e99)
+
+The features that are shown above will be explained in detail. The feature listed will be in order of their creation (approximately).
+
+## User Authentication
+
+> ⚠️ **Warning:** Keep in mind that a lot of the Laravel Jetstream views are based on Livewire components.
+
+Laravel Jetstream automatically scaffolds the login, two-factor login, registration, password reset, and email verification features. Under the hood of Laravel Jetstream's authentication is actually Laravel Fortify. You can see all routes provided by Laravel Forify below. In their essence most of the methods behind those routes are practically the same as the ones in a fresh installation. In order to see which features of Laravel Fortify are installed check the `config/fortify.php`. 
+
+* There are significant changes in the __register__ method, because the registration for the conference requires more fields than just the basic ones that came with Laravel Jetstream - refer to `app/Actions/Fortify/CreateNewUser.php` to see the registration method. The participant or the user with least privileges has to fill in less data, then the user who is company representative, because the company representative has to fill data for the company. If the user is company representative in the `CreateNewUser.php` file, there is a section that creates a new team with the attribute of the company. Please, bear in mind that Team and Company in the context of the application refer to the same thing.
+
+* The password validation rules are also updated, they are made stricter than the default ones that come with Laravel Fortify - refer to `app/Actions/Fortify/PasswordValidationRules.php`
+
+<details>
+<summary>
+ <b>The routes provided by Laravel Fortify</b>
+</summary>
+
+- **Login Routes**
+  - GET `/login` (views enabled)
+  - POST `/login`
+  - POST `/logout`
+
+- **Password Reset Routes**
+  - GET `/forgot-password` (views enabled, if reset passwords feature is enabled)
+  - GET `/reset-password/{token}` (views enabled, if reset passwords feature is enabled)
+  - POST `/forgot-password`
+  - POST `/reset-password`
+
+- **Registration Routes**
+  - GET `/register` (views enabled, if registration feature is enabled)
+  - POST `/register`
+
+- **Email Verification Routes**
+  - GET `/email/verify` (views enabled, if email verification feature is enabled)
+  - GET `/email/verify/{id}/{hash}`
+  - POST `/email/verification-notification`
+
+- **Profile Information Route**
+  - PUT `/user/profile-information`
+
+- **Password Update Route**
+  - PUT `/user/password`
+
+- **Password Confirmation Routes**
+  - GET `/user/confirm-password` (views enabled)
+  - GET `/user/confirmed-password-status`
+  - POST `/user/confirm-password`
+
+- **Two Factor Authentication Routes**
+  - GET `/two-factor-challenge` (views enabled, if two factor authentication feature is enabled)
+  - POST `/two-factor-challenge`
+  - POST `/user/two-factor-authentication`
+  - POST `/user/confirmed-two-factor-authentication`
+  - DELETE `/user/two-factor-authentication`
+  - GET `/user/two-factor-qr-code`
+  - GET `/user/two-factor-secret-key`
+  - GET `/user/two-factor-recovery-codes`
+  - POST `/user/two-factor-recovery-codes`
+
+</details>
+
+## Profile Management
+Laravel Jetstream automatically scaffolds profile management features like two-factor authentication, browser sessions overview, deletion of the account changing password, email, name, profile photo. These features are furthered developed in the application as it now allows the user to have emailing preferences. The profile management should not be confused with the company management.
+
+## Principle of Least Privilege and Roles
+The user roles in this version of this edition is a little complicated because of the way the roles are handled. There are two completely separate mechanisms that are responsible for the user roles which raises the level of complication.
+
+* Laravel Permissions (Spatie) - this is a package that helps with handling roles and permissions within the app. The roles within the application that are handled by this package are: Participant, Speaker, Company Representative and Content Moderator.
+
+* Laravel Jetstream - this package also supports team creation and management. Since in the beginning of the conference we started our Company/Team management based on this package, within this package there are also roles, with the difference that they're inner (team/company) roles. Those roles are Company Representative, Speaker and Booth Owner.
+
+Simply put Laravel Permisions' roles were used like global roles and Laravel Jetstream's roles were used locally (within a company).
+
+This design choice brings additional level of complication when it comes to the principle of least privilege and the creation of policies. 
