@@ -136,4 +136,21 @@ The user roles in this version of this edition is a little complicated because o
 
 Simply put Laravel Permisions' roles were used like global roles and Laravel Jetstream's roles were used locally (within a company).
 
-This design choice brings additional level of complication when it comes to the principle of least privilege and the creation of policies. 
+This design choice brings additional level of complication when it comes to the principle of least privilege and the creation of policies. To make matters even more complicated, Laravel Permission allows for multiple roles for each user. So if a user that is initially a participant, gets a speaker role, it means that in the system it is reflected that the user is both participant and speaker.
+
+Most of the methods/functions check if the user has permissions to use them (if the role matches) in the functions themselves. Policies are used sparingly only for three resources - Presentations, Team and User. In the future it would be better if most of the user authorisation is based around policies. 
+
+One more way to authorise the user is through custom middleware that checks if the user is content moderator - `ContentModeratorMiddleware`.
+
+## Team/Company Management
+
+Laravel Jetstream also allows the application to be scaffolded to support team creation and management. Early in the testing/playing around with the available tools, it was discovered that it covered quite well the foundation for a company. After adding additional fields that were mandatory for a company, the resource quickly was modified in a way to match the need.
+
+> ⚠️ **Warning:** In the document company and team refer to the same resource
+
+Jetstream allowed to create a company quite easily by simply modifying the original flow for creating a team only additionally adding the needed fields. Jetstream includes actions like `CreateTeam`, `UpdateTeamName`, `DeleteTeam` which also got modified to match the company case.
+
+Jetstream also came with a set of methods related to the user in relation to the team resource and vice versa that were used throughout the whole application. For example it allowed Member management for the team owner (or the company representative).
+
+### Member Management
+Each team owner had the ability to add members to their team. An invitation email would be sent to their email, inviting them to register to the application as a part of the team. That invitation also included what their team role would be (please refer to the point above if there is any confusion). It as well allowed to remove team members.  
