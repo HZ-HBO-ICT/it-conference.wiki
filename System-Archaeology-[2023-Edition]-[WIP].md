@@ -63,7 +63,42 @@ The diagram below is a very brief and simplified overview of the system and the 
 
 ![Picture1](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/ad6945a0-db05-4049-8bf6-d28292227e99)
 
-The features that are shown above will be explained in detail. The feature listed will be in order of their creation (approximately).
+The project can roughly be split in 5 cores that are always interconnected, so no matter which core is being discussed, it should be kept in mind that it affects the rest and vice versa. They are dependent on each other and an error/issue that is born for example in companies can affect the schedule since the project is built with a monolith architecture.
+
+## Participants core
+The participants part of the system is the simplest part of the whole architecture because this part is also the one with least features. The only thing that a participant is able to do (except signing up) is managing their profile, requesting presentation (which would imply changing the role from participant to participant AND speaker) and signing up for a presentation when the schedule is released. This all is handled in the area of the website dubbed and referred within the development team as the Hub/MyConference/MyHub area.
+
+## Speakers core
+The speakers functionality of the system is accessible only by the users that have acquired the speaker role. Those users except the basic participant features that were described above, have features for their presentation. Users who are speakers are able to edit details about their presentation till a specific deadline and upload slides.
+
+## Companies core
+The companies part of the project is extremely complicated because it contains a lot of features with a lot of business logic behind and permission management. The roles within a company are Company Representative, Booth owner and Speaker. 
+
+The most privileged role within the company is the Company Representative. The company representative is the one who registers the company and is the one approved by the content moderator. The representative has the ability to change details of the company, to request booth or sponsorship and handle their team. Handling the team means that they are allowed to invite other people to join them in representing the company during the conference in an explicitly specified role - Booth Owner or Speaker (or remove them for that matter). The representative can also be a speaker and request a presentation.
+
+The speakers of the company is a really complex feature, because once a speaker requests a presentation and it gets approved, that speaker becomes a main speaker and automatically assigns the rest of the speakers as co-speakers. That process is a little different when it comes to the gold sponsor.
+
+The booth owner is a part of the company, but it the simplest role, they are virtually a participant but within a company, so the only extra thing they can do that a normal participant cannot do is viewing details of the company.
+
+There is a lot of business logic that comes with the companies core, especially when it comes to the gold sponsor, but that will be discussed further in code overview.
+
+## Content Moderator core
+
+The most privileged role is the content moderator, therefore the functionality that the moderator has is the functionality with most freedom and power. The content moderator is able to see all users, sponsors, rooms, companies, speakers and presentation. They have a CRUD for all of the resources mentioned before.
+
+The content moderator has to review the companies before accepting them to the conference. 
+
+The moderator has to take a decision for the requests that companies and participants have sent out.
+
+## Schedule core
+
+The scheduling system is available to the content moderator. The content moderator is required to add rooms that would be used during the conference. Also the content moderator is required to add an opening and closing of the event. After those prerequisites are in place the schedule can be created. Timeslots are generated and the content moderator can decide to schedule all of the presentations by hand or using the auto=generated schedule. 
+
+After the schedule is set in stone, the schedule can be released to the public. This means that everyone would be able to see the program and register for presentations of their choice. The opening and closing would be automatically be appended to everyone's schedule.
+
+The features that are shown above and mentioned will be explained in detail in the Codebase overview.
+
+# Codebase Overview
 
 ## User Authentication
 
@@ -153,4 +188,15 @@ Jetstream allowed to create a company quite easily by simply modifying the origi
 Jetstream also came with a set of methods related to the user in relation to the team resource and vice versa that were used throughout the whole application. For example it allowed Member management for the team owner (or the company representative).
 
 ### Member Management
-Each team owner had the ability to add members to their team. An invitation email would be sent to their email, inviting them to register to the application as a part of the team. That invitation also included what their team role would be (please refer to the point above if there is any confusion). It as well allowed to remove team members.  
+Each team owner had the ability to add members to their team. An invitation email would be sent to their email, inviting them to register to the application as a part of the team. That invitation also included what their team role would be (please refer to the point above if there is any confusion). It as well allowed to remove team members.
+
+## Requests
+Core feature of the software is the ability to make requests for the conference. 
+
+* If a participant wants to be a presenter, they need to request a presentation.
+* If a company wants to join the conference, the company representative requests that the company participates in the conference.
+* If a company wants a booth, they request it.
+* If a company wants to be sponsor, they request it.
+
+All of those requests will be visible for the content moderator. The moderator is able to approve or reject the request. As of this edition, there is no feature that allows to explain why the request was rejected.
+
