@@ -123,136 +123,70 @@ Objects can subscribe to events and receive notifications when those events are 
 
 The directory structure that the project follows is the default one provided by Laravel. There are some additional folders that are not in the initial structure because they are scaffolded somewhere in the back of the app (`vendor` folder), hidden behind facades. They were created in order to carter to requirements that required overriding or adding functionality that was missing in the initial scaffold. Below is an overview of the key directories, highlighting their purpose and what you'll typically find inside them. 
 
-`.github`
+- `.github`
+  - Within the github folder, `workflows` folder can be found that contains the workflows for the GitHub actions.
+    - `build.yml`: Workflow runs on every push and it builds the Laravel application and runs the unit/feature tests using PHPUnit.
+    - `deploy.yml`: Workflow runs on push to a branch `release` and puts the website hosted on Strato in maintenance mode while building and releasing the new version of the conference website.
+    - `main.yml`: Utilises PHP_CodeSniffer to check all PHP files within the repository on push on php files.
 
-&emsp; Within the github folder, `workflows` folder can be found that contains the workflows for the GitHub actions. <br>
-&emsp; The `build.yml` workflow runs on every push and it builds the Laravel application and runs the unit/feature tests using PHPUnit. <br>
-&emsp; The `deploy.yml` workflow runs on push to a branch `release` and puts the website hosted on Strato in maintenance mode while building and releasing the new version of the conference website <br>
-&emsp; The `main.yml` utilises PHP_CodeSniffer to check all PHP files within the repository on push on php files. 
+- `app`
+  - `Actions`: The folder action contains two subfolders with actions from Laravel Fortify and Laravel Jetstream. Using actions also known as single action classes help in achieving single responsibility and allows easier customisation amongst other characteristics of the actions.
+    - `Fortify`: This folder contains user authentication methods provided by the Laravel Fortify package that comes hand in hand with Laravel Jetstream.
+    - `Jetstream`: This folder contains methods that are automatically scaffolded when Jetstream is installed with the teams functionality.
+  - `Console`: Directly within the folder there is a Kernel class that implements the ConsoleKernel interface.
+    - `Commands`: The folder contains some functions that should not be accessible within the application, even to the content moderator.
+  - `Events`: Events are part of Laravel's observer pattern.
+  - `Http`: 
+    - `Controllers`: The folder contains only controllers which as mentioned are the mediators between the Model and the views.
+    - `Livewire`: This folder contains all the back-end logic of the Livewire components.
+    - `Middleware`: The middlewares a way to filter the HTTP requests that are sent to the application.
+  - `Listeners`: Listeners are the other part of the observer pattern.
+  - `Exceptions`: Within that folder only the exception handler can be found.
+  - `Mail`: In the mail folder only classes that are inheriting the `Mailable` can be found.
+  - `Models`: The models is a representation of the application’s data and business logic.
+  - `Notifications`: The notification classes support sending notifications through different channels.
+  - `Observers`: Files within this folder also act as parts of the observer pattern.
+  - `Policies`: Policies work as rules if a particular user should be able to access and/or modify a resource.
+  - `Providers`: The service providers in Laravel allow to bind and register services, classes, and functionality.
+  - `Views`: Within this folder all back-end logic of blade components can be found.
 
-`app`
+- `bootstrap`
+  - This folder contains files that bootstrap the framework and configure autoloading.
 
-&emsp; `Actions` <br>
-&emsp; The folder action contains two subfolders with actions from Laravel Fortify and Laravel Jetstream. Using actions also known as single action classes help in achieving single responsibility and allows easier customisation amongst other characteristics of the actions. 
+- `config`
+  - The folder contains configuration files for the framework itself as well as for different packages.
 
-&emsp; &emsp; `Fortify`<br>
-&emsp; &emsp; This folder contains user authentication methods provided by the Laravel Fortify package that comes hand in hand with Laravel Jetstream. The folder contains actions for creating a new user, resetting password, updating password and updating user information. It comes as well with a trait for the password rules. Those actions are later called either by a controller or by Livewire component. The actions were modify to match the registration details needed.
+- `database`
+  - `factories`: Within this folder factory files can be found that generate fake objects with dummy data for the database.
+  - `migrations`: The migration files are blueprints/instructions on how to set up a table in the database.
+  - `seeders`: The seeders are actually the files that insert data to the given table.
 
-&emsp; &emsp; `Jetstream`<br>
-&emsp; &emsp; This folder contains methods that are automatically scaffolded when Jetstream is installed with the teams functionality. The methods are for creating a team and team management like adding team member and removing a team member as well as editing details. Jetstream also adds the functionality to delete user and invite team members via email. The actions were modified in order to match the updated team/company details.
+- `docs`
+  - Long forgotten folder that contains some version of the database ERD.
 
-&emsp; `Console` <br>
-&emsp; Directly within the folder there is a Kernel class that implements the ConsoleKernel interface. The Kernel is used when you interact with your application from the command line. If you use artisan, or when a scheduled job is processed. For example a job is scheduled to delete all read notifications daily. 
+- `public`
+  - This is the front or public facing folder of the project.
+    - `files`: Specific documents need to be public and are put in this folder.
+    - `images`: All images that are used within the views of the website are within this folder.
+    - `js`: The folder should only contain compiled and optimized JS files.
 
-&emsp; &emsp; `Commands`<br>
-&emsp; &emsp; The folder contains some functions that should not be accessible within the application, even to the content moderator. The functions within that folder are only accessible via the terminal and the only person who can call them is the DevOps/Ops engineer. They are functions that modify the production database with special data for special cases.
+- `resources`
+  - `css`: This folder contains CSS files that import tailwind as CSS framework and pure CSS code.
+  - `fonts`: The folder contains the custom font that were installed for the application.
+  - `js`: This directory is intended for storing the application's pure JavaScript source files.
+  - `markdown`: This folder contains the text for privacy policy and terms and conditions.
+  - `views`: Within this directory all of the views can be found.
 
-&emsp; `Events` <br>
-&emsp; Events are part of Laravel's observer pattern. They go hand in hand with Listeners. Whenever an event is fired off the listener detects it and handles it. The only event in the system is the final programme release that as soon as it fires off, it sets the current state of the conference in enrolment state.
+- `routes`
+  - The folder contain php files with all available routes within the application.
 
-&emsp; `Http`
+- `storage`
+  - `app`: Whenever an user uploads a file in the application, the file gets saved within this folder.
+  - `framework`: The framework uses this folder to save files that it generates like cache.
+  - `logs`: The framework uses this folder to keep its logs.
 
-&emsp; &emsp; `Controllers`<br>
-&emsp; &emsp; The folder contains only controllers which as mentioned in the System Architecture point are the mediators between the Model (which act as the Data layer) and the views (the user interface). There is a subfolder `ContentModerator` that contains CRUD controllers that provide the moderator abilities to modify the data in the database.
-
-&emsp; &emsp; `Livewire`<br>
-&emsp; &emsp; This folder contains all the back-end logic of the Livewire components. Not all of the livewire components have a complicated business logic, there are a few that only have render as a function in their back-end files.
-
-&emsp; &emsp; `Middleware`<br>
-&emsp; &emsp; The middlewares a way to filter the HTTP requests that are sent to the application, for example if a route has a middleware for authenticated user, all unauthenticated requests will be filtered out and redirected to a route that is accessible without authentication. However if the user is authenticated they'll be granted access to the resource they're trying to access. There are different middlewares within the application most of them are out-of-the-box provided by Laravel. There is Content Moderator Middleware that checks if the user is content moderator and that middleware is put 
-
-&emsp; `Listeners` <br>
-&emsp; Listeners are the other part of the observer pattern, whenever a specific event is fired, if the listener is attuned to it, the listener will catch that the event is fired and handle it. Refer to the `Events` point to read the example. 
-
-&emsp; `Exceptions` <br>
-&emsp; Within that folder only the exception handler can be found that is not modified from the one that was initially created with the fresh Laravel installation.
-
-&emsp; `Mail` <br>
-&emsp; In the mail folder only classes that are inheriting the `Mailable` can be found. These classes only contain function that sets their title (subject) and the content. The content being in a markdown format which can be found in `Views`.
-
-&emsp; `Models` <br>
-&emsp; As said in the System Architecture point the models is a representation of the application’s data and business logic. All models used within the application can be found within this folder and in the files except business logic, there also can be found the relationship between models (the relationship between the tables in the database).
-
-&emsp; `Notifications` <br>
-&emsp; The notification classes support sending notifications through different channels. Most if not all of the notifications within the project are set to be sent either via mail, database (so whenever the user open their application they'll see it on their main) or both. Notifications are sent out for updates to the conference - e.g. a new company will be joining - everyone is notified; a booth is rejected - only the company is notified.
-
-&emsp; `Observers` <br>
-&emsp; Above this point there were two points talking about Events and Listeners and how they are implementation of the observer design pattern. The files within this folder also act as parts of the observer pattern but they observe a specific resource and its state - for example the booth and if it's updated.
-
-&emsp; `Policies` <br>
-&emsp; Policies as simplest explanation work as rules if a particular user should be able to access and/or modify a resource. Multiple functions can be created to handle different operations with the resource. They are basically an authorisation rule alongside the Gates. Very few policies are used like for presentations and teams. When a policy is created it should be registered within the `AuthServiceProvider` (see Laravel docs for Policies).
-
-&emsp; `Providers` <br>
-&emsp; The service providers in Laravel allow to bind and register services, classes, and functionality with Laravel's service container. It serves as the central place for configuring service classes, middleware, event listeners, and other functionalities. It allows modification to the core of the Laravel. Within the folder all service providers can be found - native for the framework and added ones by packages like Jetstream. 
-
-&emsp; `Views` <br>
-&emsp; Within this folder all back-end logic of blade components can be found. They are different with the Livewire ones because their technology is completely different. Most of the files contain constructor for all the data that would be needed for the component and a render function to actually show the component
-
-`bootstrap`<br>
-&emsp; This folder contains files that bootstrap the framework and configure autoloading. It includes the `app.php` file that bootstraps the application by initializing the service container, and the cache folder which holds various framework-generated files for optimization purposes, such as configuration and route caching for faster application performance.
-
-`config`<br>
-&emsp; The folder contains configuration files for the framework itself as well as for different packages. The configurations come with the packages and are rarely modified and if they're modified it is based on the documentation of the package. Most of the time there are additional features that are hidden with comments that once the comments are removed those features are installed as well. Refer to the documentation of the package/Laravel if modification of the config files is required.
-
-`database`
-
-&emsp; `factories`<br>
-&emsp; As explained in the System Architecture Laravel uses Factory design pattern. Within this folder factory files can be found that generate fake objects with dummy data for the database for the development/testing process. The fake data is generated by using a special Faker class. The factories are not used in the production environment as of now.
-
-&emsp; `migrations`<br>
-&emsp; The migration files are blueprints/instructions on how to set up a table in the database. Most of the migrations are tied to a Model so basically a migration is setting fields/attributes for a specific model. A migration file is most of the time created alongside a Model. When a table that is planned in the migration file needs to be implemented to the database it needs to be migrated and most of the time it is using `artisan`.
-
-&emsp; `seeders`<br>
-&emsp; While the factories created dummy data and the migrations created the tables themselves, the seeders are actually the files that insert data to the given table. That data can be dummy data for testing/developing and can be achieved by calling a factory or it can be an actual data that would be used in production (for example the sponsor tiers).
-
-`docs`<br>
-&emsp; Long forgotten folder that contains some version of the database ERD. 
-
-`public`<br>
-&emsp; This is the front or public facing folder of the project. All items within this folder are visible to the public, so only data that should be accessible to the public should be there.
-
-&emsp; `files` <br>
-&emsp; Specific documents need to be public and are put in this folder for example the sponsorship package.
-
-&emsp; `images` <br>
-&emsp; All images that are used within the views of the website are within this folder
-
-&emsp; `js` <br>
-&emsp; The folder should only contain compiled and optimized JS files.
-
-`resources`
-
-&emsp; `css` <br>
-&emsp; This folder contains CSS files that import tailwind as CSS framework and pure CSS code for which Tailwind couldn't suffice in one way or another.
-
-&emsp; 'fonts' <br>
-&emsp; The folder contains the custom font that were installed for the application
-
-&emsp; `js` <br>
-&emsp; This directory is intended for storing the application's pure JavaScript source files. The difference with the public one is that the public one contains the compiled js.
-
-&emsp; `markdown` <br>
-&emsp; This folder contains the text for privacy policy and terms and conditions.
-
-&emsp; `views` <br>
-&emsp; Within this directory all of the views can be found. 
-
-`routes` <br>
-The folder contain php files with all available routes within the application and currently the only one that is used is the `web.php`
-
-`storage`
-
-&emsp; `app` <br>
-&emsp; Whenever an user uploads a file in the application whether it is an image or a pdf, the file gets saved within this folder, more specifically in subfolder `public` that is created by using a symbolic link to the `public` folder that was mentioned above.
- 
-&emsp; `framework` <br>
-&emsp; The framework uses this folder to save files that it generates like cache, temporary database, views converted to pure php files and others that optimize the framework.
-
-&emsp; `logs` <br>
-&emsp; The framework uses this folder to keep its logs.
-
-`tests` <br>
-&emsp; The tests directory contain two types of tests - unit tests and feature tests. Within the two distinct sub-directories it keeps them separated from one another. Roughly put unit tests are made to ensure that a particular method (or a unit) of a class performs a set of specific tasks. While functional tests are written from the user's perspective. They ensure that the system is functioning as users are expecting it to.
+- `tests`
+  - The tests directory contain two types of tests - unit tests and feature tests.
 
 ---
 
