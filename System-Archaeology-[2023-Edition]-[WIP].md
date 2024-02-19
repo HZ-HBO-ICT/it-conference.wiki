@@ -249,7 +249,7 @@ Each team owner had the ability to add members to their team. An invitation emai
 ### Requests
 Core feature of the software is the ability to make requests for the conference. 
 
-* If a participant wants to be a presenter, they need to request a presentation.
+* If a participant wants to be a presenter, they need to request a presentation by filling out a form with the necessary details for the presentation.
 * If a company wants to join the conference, the company representative requests that the company participates in the conference.
 * If a company wants a booth, they request it.
 * If a company wants to be sponsor, they request it.
@@ -262,4 +262,20 @@ Since all presentations within the conference have to take place in specific roo
 
 ### Schedule Management
 
-One of the features with the highest algorithmic complexity. The schedule manager works with four tables at the same time in order to create a programme. Based on an opening and closing that the content moderator manually creates, timeslots are generated with 5 minute break between them. The timeslots are lecture timeslots (30 mins) as well as workshop timeslots (85 mins). After the timeslots creation the content moderator is free to either manually assemble a programme or auto-generate one. The content moderator is free to change the auto-generated programme or the manually assembled one by selecting a presentation and moving timeslot/room. If there is a conflict the system will advise for it and ask if they really want to switch the presentations. If the state of the programme is not satisfactory the content moderator can reset the whole schedule and make it anew. The scheduler also shows how many presentations are still waiting for approval and the presentations that are approved but not scheduled. After the programme is finished and no further edits are expected the programme can be released. The system checks if there are no hanging presentations (approved but not scheduled) and if there are such, the content moderator must either schedule it or remove it from the system before proceeding. Once the schedule is released people will be notified that now they are able to register for the presentations they want. After the final programme is released the content moderator still has some freedom over it, like last minute presentation cancelling - they can remove the presentation from the schedule or replace it with another. 
+One of the features with the highest algorithmic complexity. The schedule manager works with four tables at the same time in order to create a programme. 
+
+Based on an opening and closing that the content moderator manually creates, timeslots are generated with 5 minute break between them. The timeslots are lecture timeslots (30 mins) as well as workshop timeslots (85 mins). 
+
+After the timeslots creation the content moderator is free to either manually assemble a programme or auto-generate one. The content moderator is free to change the auto-generated programme or the manually assembled one by selecting a presentation and moving timeslot/room. If there is a conflict the system will advise for it and ask if they really want to switch the presentations. 
+
+If the state of the programme is not satisfactory the content moderator can reset the whole schedule and make it anew. The scheduler also shows how many presentations are still waiting for approval and the presentations that are approved but not scheduled. 
+
+After the programme is finished and no further edits are expected the programme can be released. The system checks if there are no hanging presentations (approved but not scheduled) and if there are such, the content moderator must either schedule it or remove it from the system before proceeding.
+
+Once the schedule is released people will be notified that now they are able to register for the presentations they want. After the final programme is released the content moderator still has some freedom over it, like last minute presentation cancelling - they can remove the presentation from the schedule or replace it with another. 
+
+### Gold sponsor flow
+
+There are some business rules for all of the companies one of them is that the companies may have only one presentation. The gold sponsor is an exception. The gold sponsor has 2 presentations, which complicates the business logic further. As of now for a normal company, the speaker who requested the presentation that got approved is the main speaker and automatically all other speakers added by the company become co-speakers. The gold sponsor flow is an exception, since they can have multiple presentations that complicates the situation further. 
+
+
