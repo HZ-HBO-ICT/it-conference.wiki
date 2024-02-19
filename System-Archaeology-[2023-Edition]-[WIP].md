@@ -194,17 +194,26 @@ Within the root folder of the project various configuration files can be found -
 
 ## Features within the project
 
+The new edition of the conference website should contain all of the features below, that are currently present in the 2023 Edition. Some feature may have been missed on accident.
+
 > Note: They will be listed/ordered in the approximate timeline in which they got developed.
 
 ### User Authentication
 
 > ⚠️ **Warning:** Keep in mind that a lot of the Laravel Jetstream views are based on Livewire components.
 
-Laravel Jetstream automatically scaffolds the login, two-factor login, registration, password reset, and email verification features. Under the hood of Laravel Jetstream's authentication is actually Laravel Fortify. You can see all routes provided by Laravel Forify below. In their essence most of the methods behind those routes are practically the same as the ones in a fresh installation. In order to see which features of Laravel Fortify are installed check the `config/fortify.php`. 
+Laravel Jetstream automatically scaffolds the login, two-factor login, registration, password reset, and email verification features. Under the hood of Laravel Jetstream's authentication is actually Laravel Fortify. In their essence most of the methods behind those routes are practically the same as the ones in a fresh installation. In order to see which features of Laravel Fortify are installed check the `config/fortify.php`. 
 
 * There are significant changes in the __register__ method, because the registration for the conference requires more fields than just the basic ones that came with Laravel Jetstream - refer to `app/Actions/Fortify/CreateNewUser.php` to see the registration method. The participant or the user with least privileges has to fill in less data, then the user who is company representative, because the company representative has to fill data for the company. If the user is company representative in the `CreateNewUser.php` file, there is a section that creates a new team with the attribute of the company. Please, bear in mind that Team and Company in the context of the application refer to the same thing.
 
 * The password validation rules are also updated, they are made stricter than the default ones that come with Laravel Fortify - refer to `app/Actions/Fortify/PasswordValidationRules.php`
+
+* Overall there are three major registration routes that are accessible via the website (this does not include to the admin creation that is an artisan command). The three routes are as it follows:
+  * __Participant__ : Since the participants are the most basic and least privileged user within the application, they just need to register by providing the needed data in the registration route and they'll have access to their MyHub part of the website.
+
+  * __Company Representative__ : The company representative route follows the participant one with the exception that when registering it requires company data. When the representative registers they still will get access to their MyHub but it will be with limited features, because they will be awaiting approval of the content moderator. If the content moderator approves the company, the company representative will then gain access to all features that are recognised by this role - team management (adding and removing team members), company details and others. If they get rejected the company representative role will be dropped from this user and they'll simply become a participant.
+
+  * __Invitation Route__ : The invitation route is accessible to the company representative and content moderator. Via the invitation route within the application the company representative selects a role either a speaker or booth owner, email and name of the person who will be in that role during the conference and they are invited to represent the company alongside the company representative. The content moderator on the other side can invite again via email with the name of the person, but they're able to invite only participants.
 
 ### Profile Management
 Laravel Jetstream automatically scaffolds profile management features like two-factor authentication, browser sessions overview, deletion of the account changing password, email, name, profile photo. These features are furthered developed in the application as it now allows the user to have emailing preferences. The profile management should not be confused with the company management.
@@ -247,3 +256,10 @@ Core feature of the software is the ability to make requests for the conference.
 
 All of those requests will be visible for the content moderator. The moderator is able to approve or reject the request. As of this edition, there is no feature that allows to explain why the request was rejected.
 
+### Room Management
+
+Since all presentations within the conference have to take place in specific rooms, the content moderator has full CRUD abilities on the rooms. Only content moderators have access to this CRUD.
+
+### Schedule Management
+
+One of the features with the highest algorithmic complexity. The schedule manager works with four tables at the same time in order to create a programme. Based on an opening and closing that the content moderator manually creates, timeslots are generated with 5 minute break between them. The timeslots are lecture timeslots (30 mins) as well as workshop timeslots (85 mins). After the timeslots creation the content moderator is free to either manually assemble a programme or auto-generate one. The content moderator is free to change the auto-generated programme or the manually assembled one by selecting a presentation and moving timeslot/room. If there is a conflict the system will advise for it and ask if they really want to switch the presentations. If the state of the programme is not satisfactory the content moderator can reset the whole schedule and make it anew. The scheduler also shows how many presentations are still waiting for approval and the presentations that are approved but not scheduled. After the programme is finished and no further edits are expected the programme can be released. The system checks if there are no hanging presentations (approved but not scheduled) and if there are such, the content moderator must either schedule it or remove it from the system before proceeding. Once the schedule is released people will be notified that now they are able to register for the presentations they want. After the final programme is released the content moderator still has some freedom over it, like last minute presentation cancelling - they can remove the presentation from the schedule or replace it with another. 
