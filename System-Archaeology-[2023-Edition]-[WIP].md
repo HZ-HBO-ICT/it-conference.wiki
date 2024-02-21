@@ -128,6 +128,7 @@ The directory structure that the project follows is the default one provided by 
     - `build.yml`: Workflow runs on every push and it builds the Laravel application and runs the unit/feature tests using PHPUnit.
     - `deploy.yml`: Workflow runs on push to a branch `release` and puts the website hosted on Strato in maintenance mode while building and releasing the new version of the conference website.
     - `main.yml`: Utilises PHP_CodeSniffer to check all PHP files within the repository on push on php files.
+> ⚠️ **Warning:** Don't edit these when developing. Doing so results in a broken production pipeline. Only the lead developer and DevOps engineer are allowed to edit the workflows
 
 - `app`
   - `Actions`: The folder action contains two subfolders with actions from Laravel Fortify and Laravel Jetstream. Using actions also known as single action classes help in achieving single responsibility and allows easier customisation amongst other characteristics of the actions.
