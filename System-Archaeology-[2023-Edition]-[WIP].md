@@ -372,3 +372,8 @@ Unfortunately most of the testing was done manually, not with unit/feature testi
 
 # Deployment Process
 [Space for deployment steps, ci/cd pipeline]
+
+# Future Considerations
+
+The issues that will definitely need to be resolved will further be developed in a different document.
+
