@@ -257,7 +257,20 @@ Core feature of the software is the ability to make requests for the conference.
 
 All of those requests will be visible for the content moderator. The moderator is able to approve or reject the request. As of this edition, there is no feature that allows to explain why the request was rejected.
 
-### Room Management
+### Content Moderator dashboard
+
+As already said in the System Architecture chapter since the content moderator is the role with the most privileges the functionalities that surround the content moderator dashboard are the following:  
+- Overview - shows statistics like number of participants, companies, etc - approved and waiting for approval
+- CRUD on the following resources
+  - Room (more details below)
+  - Company/Team
+  - User
+  - Presentation
+  - Sponsorship
+  - Booth
+- Schedule Management (more about it below)
+
+#### Room Management
 
 Since all presentations within the conference have to take place in specific rooms, the content moderator has full CRUD abilities on the rooms. Only content moderators have access to this CRUD.
 
@@ -279,4 +292,16 @@ Once the schedule is released people will be notified that now they are able to 
 
 There are some business rules for all of the companies one of them is that the companies may have only one presentation. The gold sponsor is an exception. The gold sponsor has 2 presentations, which complicates the business logic further. As of now for a normal company, the speaker who requested the presentation that got approved is the main speaker and automatically all other speakers added by the company become co-speakers. The gold sponsor flow is an exception, since they can have multiple presentations that complicates the situation further. 
 
+### The HZ Team
 
+The HZ team is also an exception to the general business rules for the company. The HZ team has the ability to have multiple presentations with multiple speakers. The HZ team was a last minute addition, therefore there may be unexpected behaviour. That functionality is granted to the company/team with the name "HZ University of Applied Sciences", which was in a matter of fact not seeded but manually added after the website was launched. Next year, this case should be carefully considered, developed and tested vigorously. 
+
+# Development Practices
+
+## Version Control
+The classing GitFlow branching model was used. 
+![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/32ca1021-956f-4215-91cf-b75262889d36)
+
+When there was a release a release branch was created and as mentioned in the workflows, that branch is released. 
+
+Unfortunately there was not a proper version control - the releases were not tagged. 
