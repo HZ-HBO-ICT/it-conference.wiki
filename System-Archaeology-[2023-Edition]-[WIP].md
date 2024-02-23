@@ -296,6 +296,9 @@ There are some business rules for all of the companies one of them is that the c
 
 The HZ team is also an exception to the general business rules for the company. The HZ team has the ability to have multiple presentations with multiple speakers. The HZ team was a last minute addition, therefore there may be unexpected behaviour. That functionality is granted to the company/team with the name "HZ University of Applied Sciences", which was in a matter of fact not seeded but manually added after the website was launched. Next year, this case should be carefully considered, developed and tested vigorously. 
 
+## Database ERD
+![most-recent-db](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/f6ca444a-d9c4-47cf-afb3-cdb89c4625f8)
+
 # Development Practices
 
 ## Version Control
