@@ -19,7 +19,7 @@ This is the main branch of the website. This contains the most recent working ve
 This is the branch where all new features are merged into. It is also the base branch from where a new branch is created. Merging back into development can only be done with an approved pull request. 
 
 ## Feature
-When new features are to be added to the website a new feature branch must be created. The branch is named using the following naming scheme: feature/#id-feature-description
+When new features are to be added to the website a new feature branch must be created. The branch is named using the following naming scheme: **feature/#id-feature-description**
 
 ## Bugfix
-Bugfixes are also branched out from development. The branch is named using the following naming scheme: bugfix/#id-bug-description
+Bugfixes are also branched out from development. The branch is named using the following naming scheme: **bugfix/#id-bug-description**
