@@ -21,6 +21,9 @@ This is the branch where all new features are merged into. It is also the base b
 ## Feature
 When new features are to be added to the website a new feature branch must be created. The branch is named using the following naming scheme: **feature/#id-feature-description**
 
+## Rework
+Sometimes we need to rework old features or pages. For this so called 'rework' branches are created. They use the following naming scheme: **rework/#id-page-name**, **rework/#id-feature-name** or **rework/#id-feature-description**
+
 ## Bugfix
 Bugfixes are also branched out from development. The branch is named using the following naming scheme: **bugfix/#id-bug-description**
 
