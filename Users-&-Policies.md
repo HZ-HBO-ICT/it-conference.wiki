@@ -29,6 +29,21 @@ Has access to all feature the previous 'Content Moderator' had.
 * Add rooms.
 
 ## Company Market Supervisor
+* Approve/deny Booths.
+* Create Booths.
+* Assign Booths.
+* Communicate with Booth owners.
+
+## Speakers Supervisor
+* Approve/deny Presentations.
+* Edit Presentation details.
+
+## PR Lead
+* Posting announcements to feed.
+
+## Entertainment Organizer
+**TBD**
+
 # Company
 
 # Participant
