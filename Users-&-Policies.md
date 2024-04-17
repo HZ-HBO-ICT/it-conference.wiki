@@ -47,3 +47,89 @@ Has access to all feature the previous 'Content Moderator' had.
 # Company
 
 # Participant
+
+# List with decided permissions
+## Event Organizer
+
+### Companies
+- View company list
+- Create company
+- View company details
+- Edit company details
+- View company approval status
+- Edit company approval status
+- View company booth status
+- Edit company booth status
+- View company sponsorship status
+- Edit company sponsorship status
+- View company members
+- Delete company
+
+### Presentations
+- View presentation list
+- Create presentation
+- View presentation details
+- Edit presentation details
+- View presentation approval status
+- Edit presentation approval status
+- View presentation participants
+- Delete presentation
+
+### Booths
+- View booth list
+- Create booth
+- View booth additional information
+- View booth approval status
+- Edit booth approval status
+- View booth size
+- Edit booth size
+- Delete booth
+
+### Sponsorship
+- View sponsorship list
+- Create a sponsorship
+- View sponsorship tier
+- View sponsorship approval status
+- Edit sponsorship approval status
+- Delete sponsorship
+
+### Users
+- Create crew invitation
+- Edit crew
+- View user list (Admin)
+- Create user (Admin)
+- Edit user (Admin)
+
+### Rooms
+- View room list
+- Create a room
+- Edit room details
+- View room details
+- Delete room
+
+### Schedule management
+- Edit schedule
+- View schedule
+
+## Company Representative
+
+- View company overview
+- View company logo
+- Edit company logo
+- View company details
+- Edit company details
+- View company members
+- Edit company members
+- Delete company members
+- Create company invitations
+- View company invitations
+- Delete company invitations
+- Create booth request
+- Create sponsorship request
+- Create a presentation request
+
+## Participant
+
+- Create presentation request
+- Can enroll
+- Can unenroll
