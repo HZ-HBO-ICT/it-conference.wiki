@@ -138,4 +138,15 @@ In our case we're outside of any livewire component and we have an attribute (th
 ```
 What's happening is that on click, a Livewire event is dispatched to open a modal, the `component` points to the view file of our component and the arguments show that the component requires a presentation and we pass the parameter which is well dynamic in this case.
 
+You might want to resize the component, this can be doing by overriding the function `modalMaxWidth` in the back-end of the component.
+```php
+/**
+ * Supported: 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl'
+ */
+public static function modalMaxWidth(): string
+{
+    return 'xl';
+}
+```
+
 Most of the hardwork in this scenario is carried by wire-element's modal package. If you have any issues or need help, reach out to `@v-stamenova`.
