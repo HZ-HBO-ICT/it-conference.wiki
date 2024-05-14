@@ -13,6 +13,67 @@ In order to implement the permission management we will use this year again [Spa
 
 As you can see there are two main tables - `roles` and `permissions`. While `roles` will be used to group the permissions for the participants, company representative, etc. we will be mostly interested in the `permissions` table. 
 
+## Using roles and permissions: Policies
+
+The roles and permissions are used in Policies to authorize users to either see certain views or parts of views or do specific requests or actions. In order to explain this, we first describe how these policies should be used and then how they should be created.
+
+### Using Policies to authorize requests
+
+You can authorize requests by adding the following to your request handler (controller) methods:
+```php
+public function index()
+{
+    if (Auth::user()->cannot('viewAny', Article::class)) {
+        abort(403);
+    }
+
+    // ...
+}
+```
+The code is pretty expressive: if the authenticated user cannot view any Article, abort with a 403. For a request that has an associated model, it should be like:
+```php
+public function show(Article $article)
+{
+    if (Auth::user()->cannot('view', $article)) {
+        abort(403);
+    }
+
+    // ...
+}
+```
+Again, if the authenticated user cannot view the given article, abort with a 403.
+
+### Policy naming conventions
+
+Notice that the `viewAny` policy is associated with the `index` route by convention. For the rest of the RESTFul controller methods, the convention is:
+
+| Policy | Route name(s) |
+|---|---|
+| viewAny | index|
+| view | show |
+| create | create, store |
+| update | edit, update |
+| delete | destroy |
+
+These apply for the 7 RESTful resource controller routes. When defining additional requests, it is advised to keep this simple by applying the following rules:
+
+- Method names should be simple one-verb-like names that describe the action (i.e. 'approve' or 'publish')
+- Method names and controller names should be aligned
+- Method names and Policy names should be aligned when possible or logical
+- If you put all the method names, route names and policy names in one table, your added routes should appear consistent with the rest
+
+### Using policies in views
+
+You can use the `@can` directive to render sections of a view only when the user is authorized, for example:
+```php
+@can('update', $article)
+    <x-button href="{{ route('article.edit') }}">
+        {{ __('Edit details') }}
+    </x-button>
+@endcan
+
+```
+
 ## Maintaining roles and permissions in the database
 
 The roles and permissions that are maintained in the database need to be synchronized with the ones used in the code. A dedicated Artisan command is created to perform this task: `php artisan admin:sync-permissions`. This command reads a version controlled file called `/storage/app/config/permissions.yml` and adds, updates and deletes roles, permissions and associations between roles and permissions.
