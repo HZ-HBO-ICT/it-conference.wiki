@@ -8,3 +8,5 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 "From fish and suddenly we became Livewire-beings" - `@TimKardol`
 
 "There is a Spatie package for that!" - `@dwaard`
+
+![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/5a2347d5-a358-4d32-b519-6633fd5e102d)
