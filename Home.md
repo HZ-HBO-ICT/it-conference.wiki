@@ -17,3 +17,7 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 
 "I did in fact break it to the degree that the error message cannot even show" - `@v-stamenova`
 ![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/015cfa63-f256-481c-be83-299ea9870233)
+
+<img width="829" alt="image" src="https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/5a68eb3a-0d3b-4955-94df-60bcb78f4033">
+<img width="650" alt="image" src="https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/76784d76-be98-4519-8db5-9fe8ac661029">
+
