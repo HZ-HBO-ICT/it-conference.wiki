@@ -15,6 +15,8 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 
 "✨magic✨ Blessed by the coding gods once again" - `@TimKardol`
 
+"So we cannot have a conference when Jesus was born" - '@eliotolhoek`
+
 "I did in fact break it to the degree that the error message cannot even show" - `@v-stamenova`
 ![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/015cfa63-f256-481c-be83-299ea9870233)
 
