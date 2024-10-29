@@ -25,6 +25,7 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 
 
 "For the greater good?" "For the greater good." "For the greater good." - `@TimKardol`, `@v-stamenova`
+
 __Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)__
 
 
