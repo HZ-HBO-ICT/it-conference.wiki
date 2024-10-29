@@ -24,13 +24,8 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 <img width="650" alt="image" src="https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/76784d76-be98-4519-8db5-9fe8ac661029">
 
 
-"For the greater good?"
+"For the greater good?" "For the greater good." "For the greater good." - `@TimKardol`, `@v-stamenova`
+__Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)__
 
-"For the greater good."
 
-"For the greater good."
-
-- `@TimKardol`, `@v-stamenova`
-
-Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)
 
