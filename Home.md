@@ -28,5 +28,7 @@ __"Guinea pigs and data science"__ - `@dwaard`, `@TimKardol`, `@v-stamenova`
 
 __Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)__
 
+<img width="530" alt="image" src="https://github.com/user-attachments/assets/572a6113-397d-42e1-a247-388575f90e6e">
 
+"I am not spreading a little happiness" - `@v-stamenova`
 
