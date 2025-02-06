@@ -28,6 +28,24 @@ Sometimes we need to rework old features or pages. For this so called 'rework' b
 Bugfixes are also branched out from development. The branch is named using the following naming scheme: **bugfix/#id-bug-description**
 
 ---
+# Issues
+Issues can be categorised in a few ways. These categories are subject to change during the development process. In GitHub these are also called `Issue Types`.
+The current types of issues are:
+
+- Bug
+- Feature
+- Task
+
+## Bug
+When reporting a bug, please make use of the template that is offered when you click on `New issue`. Give the issue a concise title that conveys the issue you are trying to report. Fill in the bug report as precise as possible to make sure we can reproduce it on the acceptance environment.
+
+## Feature
+When creating a new request for a frontend feature, please make use of the provided `Frontend Feature request` template.
+
+## Task
+[WIP]
+
+---
 
 # Naming conventions
 
