@@ -24,7 +24,7 @@ Database tables should be in snake_case (undescore to separate words), lower cas
 > Example: `users`, `sponsor_tiers`
 
 ### Primary Key
-Laravel provides the $table->id() function that automatically creates a primary key for the table that is unsigned integer and auto-incrementing. If you have a very good reason to use instead some sort of string consult first @v-stamenova or @TimKardol.
+Laravel provides the `$table->id()` function that automatically creates a primary key for the table that is unsigned integer and auto-incrementing. If you have a very good reason to use instead some sort of string consult first `@v-stamenova` or `@TimKardol`.
 
 ### Attributes/Properties/Columns
 The columns should be snake_case (undescore to separate words), lower case and should be in singular form.
@@ -36,7 +36,7 @@ Foreign keys should be the model name they refer to (singular), with '_id' appen
 
 ## Simple variables
 Normal variables should be in camelCase (with the first character lower case), no spacing between words.
-> Example: `$users`, `$bars`
+> Example: `$users`, `$newElements`
 
 ## Methods (in Models, Controllers)
 All methods should be in camelCase (with the first character lower case), no spacing between words.
@@ -63,10 +63,53 @@ If the controller is responsible for normal CRUD resource operations
 > Example: `posts()`, `userInvitations()`
 
 ## Polymorphic relationships
-[TBD]
+If you need to use polymorphic relationship that is probably not a good idea, talk to `@TimKardol` or `@v-stamenova`.
 
 ## Blade files
-All files should be in kebab-case (only lowercase letters with dash between word), matching their related controllers.
-> Example: `index()` of `ArticleController` should return the view from `articles/index.blade.php`
+All files should be in kebab-case (only lowercase letters with dash between word), matching their related controllers/functions. If the blade needs to be in a subdirectory it is separated with a `.` when typing the artisan command.
+
+### Blade views
+💡 Tip: Generate views using the artisan command -> `sail artisan make:view [subDir].[viewName]`
+> Example: `index()` of `ArticleController` should return the view from `articles/index.blade.php` and should be created using `sail artisan make:view articles.index`
+
+### Blade components
+Choose wisely if you need a full component (view part + backend part) or you require just the view (aka anonymous component). 
+
+#### Full component
+If you require a full component, once you generate it, you can find the frontend part in the `views/component` directory and the backend part in the `app/View`.
+
+💡 Tip: Generate full component using the artisan command -> `sail artisan make:component [subDir].[viewName]`
+
+#### Anonymous (frontend only) component
+If you require only a frontend component you can find it in the `views/component` directory.
+
+💡 Tip: Generate anonymous component using the artisan command -> `sail artisan make:component [subDir].[viewName] --view`
 
 If something is missing you can refer to [this article](https://www.linkedin.com/pulse/laravel-naming-conventions-thiago-delgado/) and the big table in it.
+
+#  Structural standards
+## Blade Component Usage Standard
+When using nested components, use component based approaches rather than template inheritance!
+
+✅ DO 
+```blade
+<x-layout>
+    <x-slot:title>
+        Custom Title
+   </x-slot>
+
+   @foreach ($tasks as $task)
+       <div>{{ $task }}</div>
+   @endforeach
+</x-layout>
+```
+
+❌ DO NOT 
+```blade
+@extends('layouts.app')
+
+@section('title', 'Page Title')
+```
+
+
+
