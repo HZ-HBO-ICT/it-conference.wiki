@@ -32,3 +32,5 @@ __Spoiler alert: They had different definitions of greater good (one included pu
 
 "I am not spreading a little happiness" - `@v-stamenova`
 
+![image](https://github.com/user-attachments/assets/add64a14-b055-4bb6-90bb-4085b82c4943)
+
