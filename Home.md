@@ -45,9 +45,10 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 ***
 
 > "I did in fact break it to the degree that the error message cannot even show"
-> ![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/015cfa63-f256-481c-be83-299ea9870233)
 >
 > &mdash; <cite>`@v-stamenova`</cite>
+>
+> ![image](https://github.com/HZ-HBO-ICT/it-conference/assets/77020646/015cfa63-f256-481c-be83-299ea9870233)
 
 ***
 
@@ -59,14 +60,37 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 
 ***
 
+> "For the greater good?" "For the greater good." "For the greater good."
+>
+> &mdash; <cite>`@TimKardol`, `@v-stamenova`</cite>
+>
+> __Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)__
 
-"For the greater good?" "For the greater good." "For the greater good." - `@TimKardol`, `@v-stamenova`
+***
 
-__Spoiler alert: They had different definitions of greater good (one included pushing to master without testing, the other one included creating an acceptance env. to test properly)__
+> <img width="530" alt="image" src="https://github.com/user-attachments/assets/572a6113-397d-42e1-a247-388575f90e6e">
 
-<img width="530" alt="image" src="https://github.com/user-attachments/assets/572a6113-397d-42e1-a247-388575f90e6e">
+***
 
-"I am not spreading a little happiness" - `@v-stamenova`
+> "I am not spreading a little happiness"
+>
+> &mdash; <cite>`@v-stamenova`</cite>
 
-![image](https://github.com/user-attachments/assets/add64a14-b055-4bb6-90bb-4085b82c4943)
+***
+
+> "Let's install PHPStan - what's the worst that can happen?"
+>
+> &mdash; <cite>`@v-stamenova`</cite>
+>
+> ![image](https://github.com/user-attachments/assets/add64a14-b055-4bb6-90bb-4085b82c4943)
+
+***
+
+> "Let me be honest - I don't care about your personal development."
+>
+> &mdash; <cite>`@TimKardol`</cite>
+
+***
+
+> ![image](https://github.com/user-attachments/assets/acb1da7d-1db9-48f3-b52b-0756f3f48227)
 
