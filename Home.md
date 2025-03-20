@@ -94,3 +94,10 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 
 > ![image](https://github.com/user-attachments/assets/acb1da7d-1db9-48f3-b52b-0756f3f48227)
 
+***
+
+> &mdash; <cite>`@erjbroek`</cite>
+> 
+> ![image](https://github.com/user-attachments/assets/6f89a221-ba74-4183-aebf-2dd0aded11c7)
+> ![image](https://github.com/user-attachments/assets/f2714dea-2f42-495b-8212-b7ee22b56ea3)
+
