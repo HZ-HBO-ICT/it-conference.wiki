@@ -1,2 +1,2 @@
 # Entity relationship diagram (ERD)
-![conference-diagram-Edition-3-ideas drawio](https://github.com/user-attachments/assets/8a52a269-4a3f-4aff-8fcd-ae1afc1558f0)
+![erd drawio](https://github.com/user-attachments/assets/d24f3803-44f5-4936-811e-f9ef53b88ba6)
