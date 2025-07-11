@@ -101,3 +101,10 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 > ![image](https://github.com/user-attachments/assets/6f89a221-ba74-4183-aebf-2dd0aded11c7)
 > ![image](https://github.com/user-attachments/assets/f2714dea-2f42-495b-8212-b7ee22b56ea3)
 
+***
+
+> "Why I don't I have ChatGPT write my if statement? Because I have like critical thinking?"
+>
+> &mdash; <cite>`@v-stamenova`</cite>
+
+***
