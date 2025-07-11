@@ -108,3 +108,9 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 > &mdash; <cite>`@v-stamenova`</cite>
 
 ***
+
+> "I unironically like Big Time Rush, don't @ me on that"
+>
+> &mdash; <cite>`@TimKardol`</cite>
+
+***
