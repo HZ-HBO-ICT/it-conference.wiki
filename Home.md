@@ -114,3 +114,9 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 > &mdash; <cite>`@TimKardol`</cite>
 
 ***
+
+> "And I just looked at it and it came to me - visitor."
+>
+> &mdash; <cite>`@TimKardol`</cite>
+
+***
