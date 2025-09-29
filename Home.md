@@ -120,3 +120,9 @@ Welcome to the official IT-Conference wiki! This wiki contains information about
 > &mdash; <cite>`@TimKardol`</cite>
 
 ***
+
+> 
+> <img width="892" height="116" alt="image" src="https://github.com/user-attachments/assets/c3d6e8e7-0b60-4d35-8b4c-6a1779c781eb" />
+>
+
+***
